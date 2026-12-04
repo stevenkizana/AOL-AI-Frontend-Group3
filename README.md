@@ -1,42 +1,28 @@
 <div align="center">
 
-<img src="public/logo.png" alt="LUNAR Logo" width="180" />
+# SIGNLY — Smart Inclusive Gesture Navigator for Learners & Youth
 
-# LUNAR — Teman Belajar Inklusif untuk Siswa Tuli
+**Aplikasi web penerjemah bahasa isyarat BISINDO dua arah tanpa login untuk membantu komunikasi inklusif pelajar Tuli dan masyarakat dengar.**
 
-**Supaya siswa Tuli bisa bertanya dengan bahasanya sendiri, dan benar-benar mengerti.**
-
-[![React](https://img.shields.io/badge/React-19.3-61DAFB?logo=react&logoColor=1F1B16)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-8.3-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=1F1B16)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![MediaPipe](https://img.shields.io/badge/MediaPipe-Tasks_Vision_1.0-F28A2E)](https://developers.google.com/mediapipe)
-[![Deploy](https://img.shields.io/badge/Live_Demo-lunarsesvent.vercel.app-F28A2E?logo=vercel&logoColor=white)](https://lunarsesvent.vercel.app/)
-[![Backend Repo](https://img.shields.io/badge/Backend_%26_Model-GitHub-181717?logo=github&logoColor=white)](https://github.com/odra27/sesvents-lunar-backend-model)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![MediaPipe](https://img.shields.io/badge/MediaPipe-Tasks_Vision-F28A2E)](https://developers.google.com/mediapipe)
 
-### Tautan Penting untuk Penilaian & Uji Coba
-
-| Akses | Tautan |
-|---|---|
-| **Live Demo Aplikasi (Vercel)** | [https://lunarsesvent.vercel.app/](https://lunarsesvent.vercel.app/) |
-| **Repositori Backend + Modeling (FastAPI & ONNX)** | [https://github.com/odra27/sesvents-lunar-backend-model](https://github.com/odra27/sesvents-lunar-backend-model) |
-
-*Repositori ini memuat **Frontend (Landing Page + Aplikasi Siswa)** untuk ekosistem **LUNAR** (SEVENT X 2026).*
+*Repositori ini memuat **Frontend (`AOL-Frontend`)** untuk ekosistem **SIGNLY** yang terhubung ke repositori Backend + Model (`AOL-BackendModel`) melalui Vercel.*
 
 </div>
 
 ---
 
-## Mengapa LUNAR Dibuat?
+## Mengapa SIGNLY Dibuat?
 
-Bagi banyak siswa Tuli, bahasa pertama mereka adalah **bahasa isyarat (BISINDO)**, sementara buku paket dan penjelasan di kelas disampaikan dalam **bahasa Indonesia baku** — terasa seperti belajar dalam bahasa kedua. Guru pun tidak selalu bisa mendampingi setiap siswa satu per satu, sehingga kesenjangan belajar kerap memuncak pada transisi jenjang **SD menuju SMP**.
+Tidak semua orang dengar memahami bahasa isyarat BISINDO yang digunakan sehari-hari oleh penyandang disabilitas Tuli. Sebaliknya, bagi banyak penyandang Tuli, bahasa isyarat adalah bahasa pertama mereka secara alami sehingga bahasa lisan maupun teks sering menjadi hambatan komunikasi.
 
-**LUNAR** hadir sebagai platform belajar *chat-first* yang dirancang khusus untuk siswa Tuli:
-- Bertanya lewat **isyarat BISINDO** melalui kamera, **ketikan**, atau **unggahan PDF materi**.
-- Mendapatkan jawaban dalam **bahasa Indonesia yang pendek, ramah anak**, bisa disederhanakan lagi, dan **diperagakan kembali sebagai animasi isyarat** dengan *caption* sorotan kata demi kata.
-- Menonton **Konten Pembelajaran** dan langsung bertanya pada **detik video tertentu** saat merasa bingung.
+**SIGNLY** hadir untuk pelajar di seluruh jenjang (**SD, SMP, SMA, dan Perguruan Tinggi**) beserta lingkungan belajarnya agar dapat berkomunikasi dua arah secara langsung, cepat, dan tanpa hambatan pendaftaran akun.
 
-> **Framing Resmi Produk:** *AI membantu mengenali sejumlah kosakata BISINDO yang telah divalidasi (43 kata terlatih) untuk kegiatan belajar.* LUNAR tidak mengklaim menerjemahkan seluruh kalimat bebas BISINDO — dan selalu jujur saat sistem kurang yakin.
+> **Framing Resmi Produk:** *AI membantu mengenali 43 kosakata BISINDO yang telah divalidasi untuk membantu komunikasi dua arah.* SIGNLY bukan penerjemah kalimat bebas BISINDO dan selalu jujur ketika isyarat belum dikenali atau kata belum tersedia.
 
 ---
 
@@ -44,86 +30,34 @@ Bagi banyak siswa Tuli, bahasa pertama mereka adalah **bahasa isyarat (BISINDO)*
 
 | Fitur | Ringkasan |
 |---|---|
-| **Tanya LUNAR (`/chat`)** | Beranda ramah siswa dengan maskot harimau & pertanyaan cepat. Jawaban hadir dalam teks sederhana + animasi isyarat (lengkap dengan seekbar & layar penuh), serta tombol **Salin**, **Sederhanakan**, dan **Caption**. |
-| **Pakai Isyarat (Kamera On-Device)** | Mengenali **43 kosakata BISINDO** melalui MediaPipe di browser. Kata dengan keyakinan **≥ 85%** masuk sebagai chip biru, **60–84%** meminta konfirmasi jujur siswa (*"Maksudmu kata ini?"*), dan **< 60%** menolak secara jujur (*"Isyarat belum dikenali"*). |
-| **Unggah PDF Materi** | Unggah materi PDF berbasis teks (≤ 5 MB, ≤ 10 halaman) sebagai konteks pertanyaan di dalam percakapan; byte PDF dibuang setelah ekstraksi teks. |
-| **Konten Pembelajaran & Tanya per Detik (`/video`)** | Katalog materi kurikulum (`Konten LUNAR ✓` + pratinjau tab `Komunitas` *segera hadir*), detail materi + tombol **Rangkum materi ini**, pemutar video ber-bab dengan juru isyarat, *caption* sorotan kuning, serta chat samping yang otomatis menempelkan **detik video** saat bertanya. |
-| **Materi Saya & Riwayat (`/materi`, `/riwayat`)** | Menyimpan materi terakhir ditonton, konten yang di-bookmark, daftar PDF terunggah, serta riwayat & pencarian judul percakapan. |
-| **Profil & Aksesibilitas (`/profil`)** | Edit nama panggilan *inline*, ringkasan **Kegiatan Belajarku (7 hari terakhir)**, serta pengaturan **ukuran teks**, **ukuran caption (Kecil/Sedang/Besar)**, **kecepatan animasi isyarat (Pelan/Normal/Cepat)**, dan **putar otomatis**. |
-| **Akun Mandiri (`/login`, `/daftar`)** | Masuk & daftar mandiri dengan **Email + No. Telp + Password**, lengkap dengan alur **Lupa Password** dan refresh sesi otomatis. |
-| **Mode Kiosk Kelas (`/kiosk`)** | Rute khusus demo kelas dua arah (siswa ↔ guru di satu perangkat, tersembunyi dari menu utama). |
+| **Isyarat → Teks *(Halaman Utama `/`)* ** | Langsung aktif saat membuka tautan Vercel tanpa login. MediaPipe mengekstrak landmark tangan & pose atas secara *on-device* di browser. Mendukung mode **Satu Kata** dan **Berurutan** (beberapa kata berturut-turut) dengan 3 tingkat keyakinan: **≥ 85%** diterima langsung, **60–84%** meminta konfirmasi (*"Maksudmu kata ini?"*), dan **< 60%** menolak secara jujur (*"Isyarat belum dikenali"*). |
+| **Teks → Animasi Isyarat** | Mengubah teks Bahasa Indonesia menjadi animasi gerakan BISINDO yang diperagakan oleh **SkeletonPlayer** menggunakan rekaman asli untuk 43 kosakata terlatih lengkap dengan *caption* sorotan kata aktif. Kata di luar 43 kosakata **dilewati dan ditandai "belum tersedia"** (tanpa gerakan buatan). |
+| **Landing Page Terintegrasi** | Terletak tepat di bawah area penerjemah pada halaman utama (`/`). Pengguna cukup menggulir (*scroll*) ke bawah untuk membaca latar belakang, cara kerja sistem, cakupan 43 kosakata, dan penjelasan transparansi AI. |
 
 ---
 
-## Arsitektur Sistem Full-Stack
+## Arsitektur Sistem (2 Repo di Vercel, Stateless)
 
-Frontend tidak pernah memanggil OpenRouter, Supabase, atau model ML secara langsung — seluruh orkestrasi, autentikasi, dan keputusan *confidence* berjalan aman melalui Backend FastAPI.
+SIGNLY tidak menggunakan database, autentikasi, fitur suara (TTS/STT), maupun chatbot LLM. Seluruh ekstraksi kamera berjalan di browser dan Backend hanya memproses koordinat numerik di memori.
 
 ```mermaid
 flowchart LR
-    subgraph Client["Browser Siswa (Frontend · React 19 + Vite)"]
-        LP["Landing Page<br/>(rute / · GSAP lazy)"]
-        APP["Aplikasi Siswa<br/>(/chat, /video, /materi, /profil)"]
+    subgraph Client["Browser Pengguna (AOL-Frontend · Vercel)"]
+        UI["Halaman Utama (/)<br/>Isyarat → Teks | Teks → Isyarat<br/>+ Landing Page (scroll)"]
         MP["MediaPipe Tasks Vision<br/>(WASM + .task lokal, on-device)"]
-        SK["SkeletonPlayer<br/>(43 klip asli + gerakan prosedural)"]
-        LS[("localStorage<br/>sesi, preferensi, progres")]
-        APP --- MP
-        APP --- SK
-        APP --- LS
+        SK["SkeletonPlayer<br/>(43 rekaman BISINDO asli)"]
+        UI --- MP
+        UI --- SK
     end
 
-    subgraph Server["Backend + Modeling (FastAPI · Python 3.12)"]
-        API["FastAPI REST API<br/>(/api/*)"]
-        DEC["Confidence Decision Logic<br/>(≥85% / 60–84% / <60%)"]
-        ML["bisindo.predict.Predictor<br/>(ONNX Runtime GRU · in-process)"]
-        CTX["Context Builder<br/>(Katalog Video + Ekstrak PDF)"]
+    subgraph Server["Backend + Model (AOL-BackendModel · Vercel Serverless)"]
+        API["FastAPI REST API<br/>(/api/match/sign, /api/phrases, /api/health)"]
+        DEC["Confidence Decision Logic<br/>(≥ 85% / 60–84% / < 60%)"]
+        ML["bisindo.predict.Predictor<br/>(ONNX Runtime · BiLSTM + Attention)"]
         API --> DEC --> ML
-        API --> CTX
     end
 
-    subgraph Cloud["Layanan Eksternal"]
-        PG[("Supabase Postgres<br/>chat, profil, log")]
-        SA["Supabase Auth<br/>JWT ES256 + JWKS"]
-        OR["OpenRouter LLM<br/>(teks saja, multi-key fallback)"]
-    end
-
-    LP -- "/login & /daftar" --> APP
-    APP -- "/api/* (Vite proxy / Vercel rewrite)" --> API
-    API --> PG
-    API --> SA
-    CTX -- "HTTPS teks saja" --> OR
-```
-
----
-
-## Pipeline Inti
-
-### 1. Pipeline Pengenalan Isyarat (*Privacy-First On-Device Vision*)
-
-Wajah dan rekaman video kamera siswa **tidak pernah meninggalkan perangkat**. Browser hanya mengekstrak koordinat titik tangan & bahu lalu membuang buffer setelah hasil diterima.
-
-```mermaid
-flowchart LR
-    A["Kamera Browser<br/>(frame asli, tidak di-mirror)"] --> B["MediaPipe On-Device<br/>HandLandmarker + PoseLandmarker"]
-    B --> C["AutoCapture State Machine<br/>IDLE → HAND_DETECTED → RECORDING"]
-    C -- "hanya JSON koordinat<br/>POST /api/match/sign" --> D["FastAPI + ONNX GRU<br/>(43 kosakata, timeout 3 dtk)"]
-    D --> E{"Confidence<br/>Decision Logic"}
-    E -- "≥ 0,85" --> F["Accepted<br/>Langsung jadi chip biru"]
-    E -- "0,60 – 0,84" --> G["Pending Confirmation<br/>Tanya siswa: Maksudmu ini?"]
-    E -- "< 0,60 / Reject" --> H["Belum Dikenali<br/>Coba lagi atau ketik manual"]
-```
-
-### 2. Pipeline Tanya AI, Konteks Video/PDF & Animator Isyarat
-
-```mermaid
-flowchart LR
-    Q["Pertanyaan Siswa<br/>(Ketik / Chip Isyarat)"] --> P["POST /api/chat/sessions/:id/messages<br/>+ referensi detik video / PDF"]
-    P --> C["Backend Context Builder<br/>Transkrip bab video + teks PDF (≤12k char)"]
-    C --> LLM["OpenRouter LLM<br/>System Prompt: singkat & ramah anak"]
-    LLM --> CL["Sanitasi & Simpan DB<br/>(clean_reply ≤ 2000 char)"]
-    CL --> UI["Kartu Jawaban FE<br/>Teks + Salin / Sederhanakan"]
-    UI --> TOK["textMatch.ts + sentence.ts<br/>Cocokkan 43 klip asli + prosedural"]
-    TOK --> ANIM["SkeletonPlayer<br/>Animasi isyarat + caption sorotan kuning"]
+    UI -- "JSON koordinat landmark<br/>/api/* (Vite proxy / Vercel rewrite)" --> API
 ```
 
 ---
@@ -132,56 +66,36 @@ flowchart LR
 
 | Kategori | Teknologi |
 |---|---|
-| **Core** | React `19.3`, TypeScript `5.9`, Vite `8.3`, React Router `7.18` |
-| **Styling & Tipografi** | Tailwind CSS `4.3` (`@tailwindcss/vite`), Lexend Variable (`@fontsource-variable/lexend`), `lucide-react` |
-| **Animasi** | Framer Motion `13.4` (aplikasi siswa), GSAP `3.15` + `@gsap/react` (lazy khusus landing page) |
-| **Computer Vision (On-Device)** | `@mediapipe/tasks-vision` `1.0.1` + model `.task` lokal (`hand_landmarker.task`, `pose_landmarker_lite.task`) |
-| **Hosting** | Vercel (`vercel.json` SPA fallback + rewrite `/api/*`) |
+| **Core** | React 19, TypeScript 5.9, Vite 8 |
+| **Styling & Ikon** | Tailwind CSS 4 (`@tailwindcss/vite`), `lucide-react` |
+| **Animasi** | Framer Motion & GSAP (bagian Landing Page) |
+| **Computer Vision (On-Device)** | `@mediapipe/tasks-vision` + file `.task` lokal (`hand_landmarker.task`, `pose_landmarker_lite.task`) |
+| **Hosting** | Vercel (`vercel.json` rewrite `/api/*` ke `AOL-BackendModel`) |
 
 ---
 
-## Rute Aplikasi
-
-| Rute | Halaman | Akses |
-|---|---|---|
-| `/` | Landing page publik (`src/landing/`) | Publik |
-| `/login` | Masuk siswa (Email + Password) & Lupa Password | Publik |
-| `/daftar`, `/register` | Redirect ke `/login?mode=register` (Daftar Mandiri) | Publik |
-| `/chat`, `/chat/:sessionId` | **Tanya LUNAR** (beranda + percakapan + Pakai Isyarat + Unggah PDF) | Siswa (Login) |
-| `/video`, `/video/:id` | **Konten Pembelajaran** (daftar materi, tab Komunitas, tonton + tanya per detik) | Siswa (Login) |
-| `/materi` | **Materi Saya** (terakhir ditonton, disimpan, daftar PDF) | Siswa (Login) |
-| `/riwayat` | **Riwayat Percakapan** (cari, buka, ganti nama, hapus) | Siswa (Login) |
-| `/profil` | **Profil & Aksesibilitas** (nama panggilan, aktivitas 7 hari, ukuran teks/caption/kecepatan) | Siswa (Login) |
-| `/kiosk` | **Mode Kiosk Kelas** dua arah (tersembunyi dari menu) | Siswa (Login) |
-
----
-
-## Struktur Folder
+## Struktur Folder (Target SIGNLY)
 
 ```text
-Frontend/
-├── public/                     # favicon.svg, logo.png, card-clouds.jpg, dev-samples/ (mediapipe/ auto-copied)
-├── models/                     # Model MediaPipe .task lokal (sama dengan ml/mp_models di repo backend)
-├── scripts/                    # copy-mediapipe.mjs (predev/prebuild), sync-vocabulary.mjs, sync-skeletons.mjs
+AOL-Frontend/
+├── models/                     # Model MediaPipe .task lokal (salinan dari AOL-BackendModel/ml/mp_models)
+├── public/                     # logo, favicon, dev-samples (mediapipe/ disalin otomatis saat predev/prebuild)
+├── scripts/                    # copy-mediapipe.mjs, sync-vocabulary.mjs, sync-skeletons.mjs
 ├── src/
-│   ├── auth/                   # AuthContext, auth.service.ts, token.ts, LoginPage, ForgotPasswordDialog
-│   ├── components/             # UI primitif, TigerMascot, MateriVisuals, komponen kiosk, ErrorBoundary
+│   ├── components/             # Komponen UI reusable & ErrorBoundary
 │   ├── config/                 # app.config.ts, capture.config.ts, confidence.config.ts
-│   ├── data/                   # materi.ts (katalog video), vocabulary.ts (43 kata), phrases.mock.ts
+│   ├── data/                   # vocabulary.ts (43 kata + aliases dari label_map.json)
 │   ├── features/
-│   │   ├── chatbot/            # ChatParts, SignCapture, AnswerSign, chat.service.ts, useChat
-│   │   ├── sign-to-text/       # autoCapture.ts, useHandTracking.ts, landmarkFrame.ts, SignPanel
-│   │   ├── skeleton-animation/ # SkeletonPlayer, skeleton.config.ts, processSkeleton.ts, data/label_00..42.json
-│   │   └── speech-to-sign/     # Alur guru di mode kiosk (STT → animasi)
-│   ├── landing/                # Landing page modular (Hero, FeatureStrip, Why, Chatbot, HowItWorks, Confidence, ForEveryone)
-│   ├── layout/                 # AppShell (sidebar desktop, bottom nav mobile, pencarian chat)
-│   ├── pages/                  # ChatPage, VideoListPage, VideoWatchPage, MateriSayaPage, HistoryPage, ProfilePage
-│   ├── services/               # matching.service.ts, textMatch.ts, logs.service.ts
-│   └── state/                  # SettingsContext, materi.store.ts, nickname.store.ts, KioskContext
-├── PRD.md                      # Kebutuhan produk, framing wajib, dan roadmap
-├── ARCHITECTURE.md             # Arsitektur runtime, struktur repo, state klien, dan operasional
-├── SYSTEM_DESIGN.md            # Kontrak REST API, skema DB, prompt AI, dan state machine auto-capture
-└── decisions.md                # Arsip ADR (Architecture Decision Records, append-only)
+│   │   ├── sign-to-text/       # MediaPipe tracking, autoCapture (satu kata & berurutan), panel Isyarat → Teks
+│   │   ├── text-to-sign/       # Input teks, pencocokan 43 kata, penanda "belum tersedia"
+│   │   └── skeleton-animation/ # SkeletonPlayer, processSkeleton, registry, data/label_00..42.json
+│   ├── landing/                # Seksi Landing Page (muncul saat scroll ke bawah di halaman utama)
+│   ├── services/               # matching.service.ts (/api/match/sign), textMatch.ts
+│   └── state/                  # SettingsContext (preferensi tampilan lokal)
+├── PRD.md                      # Kebutuhan produk, framing wajib, dan skenario uji
+├── ARCHITECTURE.md             # Arsitektur 2 repo Vercel, tech stack, dan deployment
+├── SYSTEM_DESIGN.md            # Kontrak REST API, pipeline BiLSTM, dan auto-capture
+└── decisions.md                # Catatan keputusan arsitektur (ADR SIGNLY)
 ```
 
 ---
@@ -190,37 +104,32 @@ Frontend/
 
 ### Prasyarat
 - **Node.js 20+** dan `npm`
-- **Backend LUNAR** berjalan di `http://127.0.0.1:8000` (repo: [odra27/sesvents-lunar-backend-model](https://github.com/odra27/sesvents-lunar-backend-model))
+- **Backend SIGNLY (`AOL-BackendModel`)** berjalan di `http://127.0.0.1:8000`
 
 ### Langkah Setup
-```bash
+```powershell
 # 1. Install dependensi
 npm install
 
 # 2. Salin konfigurasi environment lokal
-cp .env.example .env
+copy .env.example .env
 
 # 3. Jalankan dev server (otomatis menyalin aset WASM & model MediaPipe)
 npm run dev
 # Buka http://localhost:5174
 ```
 
-> Untuk uji kamera/mikrofon dari HP di jaringan Wi-Fi yang sama, jalankan `npm run dev:https` lalu akses `https://<IP-laptop>:5174`.
+> Untuk menguji kamera dari HP/tablet di jaringan Wi-Fi yang sama, jalankan `npm run dev:https` lalu buka `https://<IP-laptop>:5174`.
 
 ### Variabel Lingkungan (`.env`)
 
 | Variabel | Fungsi |
 |---|---|
-| `VITE_API_BASE_URL` | `/` (pakai Vite proxy di dev atau rewrite Vercel di prod) atau URL penuh Backend |
-| `VITE_DEVICE_ID` | UUID baris `devices` di database untuk endpoint `/api/match/sign` |
-| `VITE_AUTH_MODE` | `api` (terhubung ke Backend asli) |
+| `VITE_API_BASE_URL` | `/` (pakai Vite proxy saat dev atau Vercel rewrite di produksi) atau URL penuh Backend |
 | `VITE_BACKEND_URL` | *(Dev)* Target proxy `/api`, default `http://127.0.0.1:8000` |
-| `VITE_DEMO_EMAIL`, `VITE_DEMO_PASSWORD` | *(Opsional)* Kredensial akun siap pakai di halaman login; kosongkan untuk build publik |
-
-> `.env` sudah masuk `.gitignore` — jangan pernah di-commit ke Git.
 
 ### Cek Sebelum Push
-```bash
+```powershell
 npm run typecheck
 npm run build
 ```
@@ -229,10 +138,10 @@ npm run build
 
 ## Deploy ke Vercel
 
-1. Import repositori ini di **Vercel** (framework **Vite** terdeteksi otomatis, `vercel.json` sudah tersedia).
-2. Pastikan URL tujuan rewrite `/api/*` di `vercel.json` mengarah ke domain Backend produksi.
-3. Isi *Environment Variables* (`VITE_API_BASE_URL=/`, `VITE_DEVICE_ID`, `VITE_AUTH_MODE=api`).
-4. Build command `npm run build` otomatis menjalankan `copy-mediapipe.mjs` sehingga aset WASM & model `.task` tersaji langsung dari domain sendiri tanpa CDN pihak ketiga.
+1. Import repositori `AOL-Frontend` di **Vercel** (framework **Vite** terdeteksi otomatis).
+2. Pastikan URL tujuan *rewrite* `/api/:path*` di `vercel.json` mengarah ke domain produksi Vercel milik `AOL-BackendModel`.
+3. Isi Environment Variable `VITE_API_BASE_URL=/`.
+4. `npm run build` otomatis menyalin aset WASM & model `.task` MediaPipe sehingga disajikan langsung dari domain sendiri tanpa CDN eksternal.
 
 ---
 
@@ -240,7 +149,7 @@ npm run build
 
 | Dokumen | Isi |
 |---|---|
-| [PRD.md](PRD.md) | Latar belakang masalah, target pengguna, fitur MVP, framing produk, dan roadmap |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Arsitektur full-stack, tech stack terkunci, struktur repo, rute FE, penyimpanan klien, dan operasional |
-| [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) | Alur end-to-end, kontrak REST API, skema database, konstruksi prompt AI, dan state machine auto-capture |
-| [decisions.md](decisions.md) | Catatan keputusan arsitektur (ADR, bersifat *append-only*) |
+| [PRD.md](PRD.md) | Latar belakang, target pengguna, fitur MVP, framing resmi, dan strategi model AI |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Arsitektur 2 repo Vercel (stateless), tech stack, dan deployment |
+| [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) | Alur *end-to-end*, kontrak REST API, pipeline BiLSTM, dan state machine auto-capture |
+| [decisions.md](decisions.md) | Catatan keputusan arsitektur (ADR-001 s.d. ADR-007) |
