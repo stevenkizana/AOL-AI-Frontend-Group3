@@ -6,26 +6,29 @@
   --font-sans: "Lexend Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /*
-   * Satu warna brand (oranye maskot), sisanya hitam/putih/pasir hangat. Skala brand-* tetap ada
-   * supaya halaman lama ikut berganti tema: 50–200 krem/oranye muda, 400 oranye harimau,
-   * 600 oranye tua (teks & garis oranye di atas putih), 800–950 tinta.
+- Satu warna brand (merah marun), sisanya hitam/putih/pasir hangat. Skala brand-* tetap ada
+- supaya halaman lama ikut berganti tema: 50–200 krem/merah muda lembut, 400 marun sedang,
+- 600 marun tua (teks & garis di atas putih), 800–950 tinta.
    */
-  --color-brand-50: #fff2e2;
-  --color-brand-100: #fde3c6;
-  --color-brand-200: #f6c48f;
-  --color-brand-400: #f28a2e;
-  --color-brand-600: #b8500f;
-  --color-brand-800: #3d352d;
-  --color-brand-900: #1f1b16;
-  --color-brand-950: #14110d;
+  --color-brand-50: #faf2eb;
+  --color-brand-100: #f3e1db;
+  --color-brand-200: #e2b8b6;
+  --color-brand-300: #b87475;
+  --color-brand-400: #8b3a3b;
+  --color-brand-500: #75292b;
+  --color-brand-600: #621b1d;
+  --color-brand-700: #4f1416;
+  --color-brand-800: #3d2e2c;
+  --color-brand-900: #261c1b;
+  --color-brand-950: #171010;
 
-  --color-tiger: #f28a2e;
-  --color-tiger-ink: #b8500f;
-  --color-ink: #1f1b16;
-  --color-ink-2: #5b544b;
-  --color-sand: #f7f3ec;
+  --color-tiger: #8b3a3b;
+  --color-tiger-ink: #621b1d;
+  --color-ink: #261c1b;
+  --color-ink-2: #5b4b49;
+  --color-sand: #f7f0ea;
   --color-paper: #ffffff;
-  --color-cream: #fff2e2;
+  --color-cream: #faf2eb;
   --color-cap: #2f6fcc;
   --color-cap-soft: #e8f0fb;
   --color-sun: #ffd84d;
@@ -58,7 +61,7 @@
     @apply bg-tint font-sans text-brand-900 antialiased;
   }
   ::selection {
-    @apply bg-sun text-ink;
+    @apply bg-brand-200 text-ink;
   }
   :focus-visible {
     outline: 3px solid var(--color-ink);
@@ -132,14 +135,14 @@
 /* ======== Landing page (src/landing) ======== */
 /* ---- MotionFooter (footer tirai) ---- */
 .mf-aurora {
-  background: radial-gradient(circle at 50% 50%, rgb(175 169 236 / 0.35) 0%, rgb(206 203 246 / 0.25) 40%, transparent 70%);
+  background: radial-gradient(circle at 50% 50%, rgb(139 58 59 / 0.25) 0%, rgb(226 184 182 / 0.25) 40%, transparent 70%);
   animation: mf-breathe 8s ease-in-out infinite alternate;
 }
 .mf-grid {
   background-size: 60px 60px;
   background-image:
-    linear-gradient(to right, rgb(38 33 92 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(38 33 92 / 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgb(98 27 29 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(98 27 29 / 0.05) 1px, transparent 1px);
   mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
   -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
 }
@@ -149,8 +152,8 @@
   font-weight: 800;
   letter-spacing: -0.06em;
   color: transparent;
-  -webkit-text-stroke: 1px rgb(83 74 183 / 0.1);
-  background: linear-gradient(180deg, rgb(83 74 183 / 0.14) 0%, transparent 60%);
+  -webkit-text-stroke: 1px rgb(98 27 29 / 0.12);
+  background: linear-gradient(180deg, rgb(98 27 29 / 0.16) 0%, transparent 60%);
   -webkit-background-clip: text;
   background-clip: text;
 }
