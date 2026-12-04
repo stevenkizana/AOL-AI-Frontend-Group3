@@ -144,7 +144,6 @@ export function MotionFooter() {
             <div className="flex flex-wrap justify-center gap-2.5">
               {[
                 ['Fitur', '#fitur'],
-                ['Chatbot', '#chatbot'],
                 ['Cara kerja', '#cara-kerja'],
                 ['Akurasi AI', '#keyakinan'],
               ].map(([label, href]) => (
@@ -152,6 +151,9 @@ export function MotionFooter() {
                   {label}
                 </Magnetic>
               ))}
+              <Magnetic as={Link} to={APP_URL} className={`${PILL} px-5 py-2.5 text-[13px] font-semibold text-brand-700 hover:text-brand-900`}>
+                Penerjemah
+              </Magnetic>
             </div>
           </div>
         </div>

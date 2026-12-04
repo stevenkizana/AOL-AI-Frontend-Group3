@@ -13,15 +13,36 @@ Pemakaian (dari Frontend/main, setelah `node scripts/sync-skeletons.mjs`):
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-ML = ROOT.parents[1] / "ml"
+
+
+def resolve_ml_dir() -> Path:
+    if os.environ.get("ML_DIR"):
+        return Path(os.environ["ML_DIR"]).resolve()
+    candidates = [
+        ROOT.parent / "AOL-BackendModel" / "ml",
+        ROOT.parent / "AOL-AI-Backend-Model-Group3" / "ml",
+        ROOT.parent / "AOL-AI-BackendModel-Group3" / "ml",
+        ROOT.parent / "Backend + Modeling" / "ml",
+        ROOT.parents[1] / "ml",
+    ]
+    for p in candidates:
+        if (p / "scripts" / "export_skeleton.py").exists():
+            return p
+    return candidates[0]
+
+
+ML = resolve_ml_dir()
 DATA = ROOT / "src" / "features" / "skeleton-animation" / "data"
 LANDMARKS = ML / "data" / "landmarks"
+if not (ML / "scripts" / "export_skeleton.py").exists():
+    sys.exit(f"[add-skeleton-face] Folder ml/ tidak ditemukan di {ML}. Set env ML_DIR=<path/ke/ml>.")
 sys.path.insert(0, str(ML / "scripts"))
 
 import export_skeleton as ex  # noqa: E402

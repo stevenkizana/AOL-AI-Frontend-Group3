@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://aol-ai-backend-model-group3.vercel.app//api/:path*"
+      "destination": "https://aol-ai-backend-model-group3.vercel.app/api/:path*"
     },
     {
       "source": "/(.*)",

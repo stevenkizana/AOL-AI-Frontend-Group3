@@ -48,7 +48,7 @@ export const SKELETON = {
     collar: '#3E5378',
     bone: '#FFFFFF',
     joint: '#FFFFFF',
-    tip: '#F28A2E',
+    tip: '#A63A3B',
   },
   tones: {
     brand: { body: '#2B3A55', sleeve: '#36496B', collar: '#465D86' },

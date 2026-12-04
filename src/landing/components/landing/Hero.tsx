@@ -81,7 +81,7 @@ export function Hero() {
             <div className="mt-7 flex flex-wrap gap-2.5">
               <Link
                 to={isAuthenticated ? APP_URL : LOGIN_URL}
-                className="group inline-flex flex-1 items-center justify-center gap-2.5 rounded-2xl bg-brand-600 py-3 pl-3 pr-5 text-[15px] font-bold text-white shadow-[0_12px_25px_rgba(184,80,15,0.26)] transition hover:-translate-y-0.5 hover:bg-brand-800 sm:flex-none"
+                className="group inline-flex flex-1 items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl bg-brand-600 py-3 pl-3 pr-5 text-[15px] font-bold text-white shadow-[0_12px_25px_rgba(98,27,29,0.24)] transition hover:-translate-y-0.5 hover:bg-brand-800 sm:flex-none"
               >
                 <span className="grid size-8 place-items-center rounded-full bg-white/20">
                   <Icon name="play" className="size-3.5" fill="currentColor" />
@@ -99,7 +99,7 @@ export function Hero() {
               ) : (
                 <Link
                   to={REGISTER_URL}
-                  className="inline-flex items-center justify-center rounded-2xl border border-line bg-white px-5 py-3.5 text-[14px] font-bold text-brand-800 transition hover:bg-brand-50"
+                  className="inline-flex items-center justify-center whitespace-nowrap rounded-2xl border border-line bg-white px-5 py-3.5 text-[14px] font-bold text-brand-800 transition hover:bg-brand-50"
                 >
                   Buat Akun Gratis
                 </Link>

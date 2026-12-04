@@ -15,6 +15,7 @@ const useHttps = process.env.VITE_HTTPS === '1';
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), ...(useHttps ? [basicSsl()] : [])],
+  css: { postcss: { plugins: [] } },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

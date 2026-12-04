@@ -10,14 +10,38 @@ Jalankan dari Frontend/main:
 from __future__ import annotations
 
 import json
+import os
+import sys
 from pathlib import Path
 
 from bisindo.schema import arrays_to_sequence, load_npz
 
 ROOT = Path(__file__).resolve().parents[1]
-LANDMARKS = ROOT.parents[1] / "ml" / "data" / "landmarks"
+
+
+def resolve_ml_dir() -> Path:
+    if os.environ.get("ML_DIR"):
+        return Path(os.environ["ML_DIR"]).resolve()
+    candidates = [
+        ROOT.parent / "AOL-BackendModel" / "ml",
+        ROOT.parent / "AOL-AI-Backend-Model-Group3" / "ml",
+        ROOT.parent / "AOL-AI-BackendModel-Group3" / "ml",
+        ROOT.parent / "Backend + Modeling" / "ml",
+        ROOT.parents[1] / "ml",
+    ]
+    for p in candidates:
+        if (p / "artifacts" / "label_map.json").exists():
+            return p
+    return candidates[0]
+
+
+ML = resolve_ml_dir()
+LANDMARKS = ML / "data" / "landmarks"
 OUT = ROOT / "public" / "dev-samples"
-LABEL_MAP = json.loads((ROOT.parents[1] / "ml" / "artifacts" / "label_map.json").read_text(encoding="utf-8"))
+LABEL_MAP_PATH = ML / "artifacts" / "label_map.json"
+if not LABEL_MAP_PATH.exists():
+    sys.exit(f"[export-dev-samples] label_map.json tidak ditemukan di {LABEL_MAP_PATH}. Set env ML_DIR=<path/ke/ml>.")
+LABEL_MAP = json.loads(LABEL_MAP_PATH.read_text(encoding="utf-8"))
 
 # (clip, label) — klip dari signer berbeda supaya tidak hanya satu gaya tangan.
 CLIPS = [

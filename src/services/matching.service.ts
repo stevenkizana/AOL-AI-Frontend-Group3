@@ -28,22 +28,42 @@ export type HealthResponse = {
 };
 
 /**
+ * Subsampling seragam bila jumlah frame melampaui batas kontrak backend (default 600),
+ * mempertahankan frame pertama dan terakhir agar awal/akhir gestur tidak terpotong.
+ */
+function capFrames(frames: HandFrame[], limit: number): HandFrame[] {
+  if (frames.length <= limit) return frames;
+  const out: HandFrame[] = [];
+  const step = (frames.length - 1) / (limit - 1);
+  for (let i = 0; i < limit; i++) {
+    out.push(frames[Math.round(i * step)]);
+  }
+  return out;
+}
+
+/**
  * Konversi HandFrame[] -> SignSequence sesuai kontrak Backend (SYSTEM_DESIGN.md §3.3).
  * Kamera diproses tanpa mirror -> mirrored: false. width/height = ukuran asli kamera.
  */
-export function toSignSequence(frames: HandFrame[]) {
-  const t0 = frames[0]?.t ?? 0;
-  const first = frames.find((f) => f.width && f.height);
+export function toSignSequence(frames: HandFrame[], maxFrames = APP.maxFrames) {
+  const capped = capFrames(frames, maxFrames);
+  const t0 = capped[0]?.t ?? 0;
+  const first = capped.find((f) => f.width && f.height);
+  let lastT = 0;
   return {
-    frames: frames.map((f) => ({
-      t_ms: Math.max(0, f.t - t0),
-      hands: f.hands.slice(0, 2).map((landmarks, i) => ({
-        landmarks,
-        handedness: f.handedness?.[i] ?? (i === 0 ? 'Right' : 'Left'),
-        score: f.handScores?.[i] ?? f.score,
-      })),
-      pose: f.pose ?? null,
-    })),
+    frames: capped.map((f) => {
+      const tMs = Math.max(lastT, f.t - t0);
+      lastT = tMs;
+      return {
+        t_ms: Math.round(tMs * 100) / 100,
+        hands: f.hands.slice(0, 2).map((landmarks, i) => ({
+          landmarks,
+          handedness: f.handedness?.[i] ?? (i === 0 ? 'Right' : 'Left'),
+          score: f.handScores?.[i] ?? f.score,
+        })),
+        pose: f.pose ?? null,
+      };
+    }),
     mirrored: false,
     width: Math.round(first?.width ?? 1280),
     height: Math.round(first?.height ?? 720),
@@ -74,6 +94,9 @@ export async function matchSign(sequence: HandFrame[], durationMs: number): Prom
       if (res.status === 413) {
         throw new MatchingError('Gerakan terlalu panjang, coba peragakan lebih singkat.', 'too_large', code);
       }
+      if (res.status === 503) {
+        throw new MatchingError('Model pengenal isyarat sedang tidak tersedia. Coba lagi sebentar lagi.', 'server', code);
+      }
       if (res.status === 504) {
         throw new MatchingError('Server pengenal sedang lambat, silakan coba lagi.', 'timeout', code);
       }
@@ -102,16 +125,19 @@ export async function matchSign(sequence: HandFrame[], durationMs: number): Prom
   }
 }
 
-export async function fetchHealth(): Promise<HealthResponse | null> {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 3500);
-  try {
-    const res = await fetch(`${APP.apiBaseUrl}/api/health`, { signal: ctrl.signal });
-    if (!res.ok) return null;
-    return (await res.json()) as HealthResponse;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
+export async function fetchHealth(retries = 1): Promise<HealthResponse | null> {
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), APP.healthTimeoutMs);
+    try {
+      const res = await fetch(`${APP.apiBaseUrl}/api/health`, { signal: ctrl.signal });
+      if (!res.ok) return null;
+      return (await res.json()) as HealthResponse;
+    } catch {
+      if (attempt === retries) return null;
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  return null;
 }

@@ -27,6 +27,17 @@ export function useClipsDurationSec(clips: SkeletonClip[], speed: number = SKELE
   return (SKELETON.holdStartMs + data.durationMs / speed + SKELETON.holdEndMs) / 1000;
 }
 
+/** Hitung posisi progress (0..1) awal tiap klip/kata agar chip kata bisa langsung di-klik untuk melompat. */
+export function useSegmentProgresses(clips: SkeletonClip[], speed: number = SKELETON.speed): number[] {
+  const data = useMemo(() => (clips.length > 0 ? buildTimeline(clips) : null), [clips]);
+  return useMemo(() => {
+    if (!data) return [];
+    const total = SKELETON.holdStartMs + data.durationMs / speed + SKELETON.holdEndMs;
+    if (total <= 0) return data.spans.map(() => 0);
+    return data.spans.map((s) => Math.min(0.99, Math.max(0, (SKELETON.holdStartMs + s.start / speed) / total)));
+  }, [data, speed]);
+}
+
 type Props = {
   /** Satu klip = satu kata. Beberapa klip = kalimat, diputar bersambung. Harus referensi stabil (useMemo). */
   clips: SkeletonClip[];
@@ -127,17 +138,18 @@ export function SkeletonPlayer({
   const headCx = (f.face[F.lEar][0] + f.face[F.rEar][0]) / 2;
   const headCy = (f.face[F.lEye][1] + f.face[F.rEye][1]) / 2;
 
-  // Baju dan bahu melengkung halus seperti SignerAvatar
-  const torsoLeft = leftSh[0] - sw * 0.22;
-  const torsoRight = rightSh[0] + sw * 0.22;
+  // Baju dan bahu melengkung halus menyambung langsung ke sendi bahu tanpa celah kerah
+  const torsoLeft = leftSh[0] - sw * 0.14;
+  const torsoRight = rightSh[0] + sw * 0.14;
   const torsoPath = [
     `M ${torsoLeft} ${bottom}`,
-    `C ${torsoLeft} ${leftSh[1] + sw * 0.16}, ${leftSh[0] - sw * 0.08} ${leftSh[1] - sw * 0.09}, ${shMid[0]} ${shMid[1] - sw * 0.07}`,
-    `C ${rightSh[0] + sw * 0.08} ${rightSh[1] - sw * 0.09}, ${torsoRight} ${rightSh[1] + sw * 0.16}, ${torsoRight} ${bottom}`,
+    `C ${torsoLeft} ${leftSh[1] + sw * 0.14}, ${leftSh[0] - sw * 0.1} ${leftSh[1] - sw * 0.11}, ${leftSh[0]} ${leftSh[1] - sw * 0.1}`,
+    `Q ${shMid[0]} ${shMid[1] - sw * 0.13} ${rightSh[0]} ${rightSh[1] - sw * 0.1}`,
+    `C ${rightSh[0] + sw * 0.1} ${rightSh[1] - sw * 0.11}, ${torsoRight} ${rightSh[1] + sw * 0.14}, ${torsoRight} ${bottom}`,
     'Z',
   ].join(' ');
   const collarW = sw * 0.19;
-  const collarY = shMid[1] - sw * 0.05;
+  const collarY = shMid[1] - sw * 0.095;
   const collarPath = `M ${shMid[0] - collarW} ${collarY} Q ${shMid[0]} ${collarY + sw * 0.15} ${shMid[0] + collarW} ${collarY}`;
 
   // Lengan bawah disambung ke pergelangan tangan (lebih tepat dari pergelangan pose) bila tangan terlihat.
@@ -195,11 +207,13 @@ function Arm({ sh, el, wr, sw, sleeveColor, alpha }: { sh: Pt; el: Pt; wr: Pt; s
   const sleeveEnd: Pt = [sh[0] + (el[0] - sh[0]) * 0.72, sh[1] + (el[1] - sh[1]) * 0.72];
   return (
     <g opacity={alpha} strokeLinecap="round" strokeLinejoin="round" fill="none">
+      {/* bahu penghubung agar pangkal lengan menyatu halus dengan badan */}
+      <circle cx={sh[0]} cy={sh[1]} r={sw * 0.105} fill={sleeveColor} />
       {/* lengan bawah (kulit + garis tepi halus agar kontras di depan wajah maupun baju) */}
       <path d={`M ${sleeveEnd[0]} ${sleeveEnd[1]} L ${el[0]} ${el[1]} L ${wr[0]} ${wr[1]}`} stroke={C.outline} strokeOpacity={0.42} strokeWidth={sw * 0.148} />
       <path d={`M ${sleeveEnd[0]} ${sleeveEnd[1]} L ${el[0]} ${el[1]} L ${wr[0]} ${wr[1]}`} stroke={C.forearm} strokeWidth={sw * 0.124} />
       {/* lengan baju atas */}
-      <line x1={sh[0]} y1={sh[1]} x2={sleeveEnd[0]} y2={sleeveEnd[1]} stroke={sleeveColor} strokeWidth={sw * 0.195} />
+      <line x1={sh[0]} y1={sh[1]} x2={sleeveEnd[0]} y2={sleeveEnd[1]} stroke={sleeveColor} strokeWidth={sw * 0.185} />
     </g>
   );
 }
