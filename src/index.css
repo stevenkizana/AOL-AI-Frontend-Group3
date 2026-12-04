@@ -180,7 +180,7 @@
 }
 
 /* ======== Seekbar pemutar video & isyarat (native <input type="range">) ======== */
-input[type="range"].lunar-seekbar {
+input[type="range"].signly-seekbar {
   --slider-track-size: 0.275rem;
   --slider-thumb-size: 0.8rem;
   --slider-track-radius: 999px;
@@ -211,25 +211,25 @@ input[type="range"].lunar-seekbar {
 }
 
 @supports not (opacity: progress(1, 0, 100)) {
-  input[type="range"].lunar-seekbar {
+  input[type="range"].signly-seekbar {
     --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
   }
 }
 
-input[type="range"].lunar-seekbar:hover,
-input[type="range"].lunar-seekbar:focus-visible {
+input[type="range"].signly-seekbar:hover,
+input[type="range"].signly-seekbar:focus-visible {
   --slider-track-size: 0.375rem;
   --slider-thumb-size: 0.95rem;
 }
 
-input[type="range"].lunar-seekbar:focus-visible {
+input[type="range"].signly-seekbar:focus-visible {
   outline: 2px solid var(--slider-fill-color);
   outline-offset: 3px;
   border-radius: 999px;
 }
 
 /* WebKit / Blink */
-input[type="range"].lunar-seekbar::-webkit-slider-runnable-track {
+input[type="range"].signly-seekbar::-webkit-slider-runnable-track {
   block-size: var(--slider-track-size);
   border: 0;
   border-radius: var(--slider-track-radius);
@@ -241,7 +241,7 @@ input[type="range"].lunar-seekbar::-webkit-slider-runnable-track {
   transition: block-size 120ms ease;
 }
 
-input[type="range"].lunar-seekbar::-webkit-slider-thumb {
+input[type="range"].signly-seekbar::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   inline-size: var(--slider-thumb-size);
@@ -255,20 +255,20 @@ input[type="range"].lunar-seekbar::-webkit-slider-thumb {
 }
 
 /* Firefox */
-input[type="range"].lunar-seekbar::-moz-range-track {
+input[type="range"].signly-seekbar::-moz-range-track {
   block-size: var(--slider-track-size);
   border: 0;
   border-radius: var(--slider-track-radius);
   background: var(--slider-track-color);
 }
 
-input[type="range"].lunar-seekbar::-moz-range-progress {
+input[type="range"].signly-seekbar::-moz-range-progress {
   block-size: var(--slider-track-size);
   border-radius: var(--slider-track-radius);
   background: var(--slider-fill-color);
 }
 
-input[type="range"].lunar-seekbar::-moz-range-thumb {
+input[type="range"].signly-seekbar::-moz-range-thumb {
   inline-size: var(--slider-thumb-size);
   block-size: var(--slider-thumb-size);
   border: 2px solid var(--slider-fill-color);

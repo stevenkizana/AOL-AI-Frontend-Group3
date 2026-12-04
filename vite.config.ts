@@ -25,7 +25,7 @@ export default defineConfig({
     host: useHttps,
     port: 5174,
     strictPort: true,
-    proxy: { '/api': { target: process.env.VITE_BACKEND_URL || 'https://sesvents-lunar-backend-model-ohba.vercel.app', changeOrigin: true } },
+    proxy: { '/api': { target: process.env.VITE_BACKEND_URL || 'https://aol-ai-backend-model-group3.vercel.app', changeOrigin: true } },
   },
   preview: { port: 4174, strictPort: true },
 });

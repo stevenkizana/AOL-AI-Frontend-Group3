@@ -70,7 +70,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <TriangleAlert className="size-7" aria-hidden="true" />
             </span>
             <div>
-              <h1 className="text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em]">LUNAR perlu dimuat ulang</h1>
+              <h1 className="text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em]">SIGNLY perlu dimuat ulang</h1>
               <p className="mt-2 text-sm text-muted">
                 Terjadi gangguan teknis. Riwayat chat yang sudah terkirim tetap aman di akunmu. Muat ulang halaman untuk melanjutkan.
               </p>
