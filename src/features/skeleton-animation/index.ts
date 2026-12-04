@@ -1,16 +1,8 @@
 /**
- * Folder animasi kerangka BISINDO.
- *  - data/               JSON hasil ekspor ML (satu file per kata, 43 kata)
- *  - registry.ts         daftar kata yang punya animasi asli
- *  - generated.ts        gerakan buatan untuk kata di luar kosakata (dijamin beda dari yang asli)
- *  - sentence.ts         kalimat → urutan klip (asli + buatan)
- *  - skeleton.config.ts  kecepatan, warna, jeda, dll. (paling sering diedit)
- *  - processSkeleton.ts  perapian data (kiri/kanan, celah, tangan istirahat)
- *  - SkeletonPlayer.tsx  komponen yang menggambar animasinya
+ * Modul animasi skeleton BISINDO asli untuk SIGNLY (tanpa gerakan buatan, ADR-006).
  */
 export { SkeletonPlayer, useClipsDurationSec } from './SkeletonPlayer';
-export { getSkeletonClip } from './registry';
-export { generatedClip } from './generated';
+export { getSkeletonClip, allSkeletonClips } from './registry';
 export { clipsForSegments, signWordsForText, type SignWord } from './sentence';
 export { SKELETON } from './skeleton.config';
 export type { SkeletonClip } from './types';

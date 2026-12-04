@@ -1,65 +1,56 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
-/**
- * Pengaturan tampilan siswa (halaman Profil). Disimpan di localStorage perangkat ini.
- *  - textScale    perbesar teks (root font-size; semua ukuran memakai rem)
- *  - signSpeed    kecepatan animasi isyarat
- *  - autoPlaySign jawaban chatbot baru langsung diperagakan
- *  - autoSpeak    jawaban chatbot baru langsung dibacakan (TTS)
- *  - captions     tampilkan caption di atas animasi isyarat / video
- *  - captionSize  ukuran caption: S, M, L
- */
-export type CaptionSize = 'S' | 'M' | 'L';
-export type Settings = {
-  textScale: 0 | 1 | 2;
-  signSpeed: 0.75 | 1 | 1.25;
-  autoPlaySign: boolean;
-  captions: boolean;
+export type SignSpeed = 0.75 | 1 | 1.25;
+export type CaptionSize = 'sm' | 'md' | 'lg';
+
+export type AppSettings = {
+  signSpeed: SignSpeed;
   captionSize: CaptionSize;
 };
 
-const DEFAULTS: Settings = { textScale: 0, signSpeed: 1, autoPlaySign: true, captions: true, captionSize: 'M' };
-const KEY = 'lunar.settings';
+const KEY = 'signly.settings';
+const DEFAULTS: AppSettings = {
+  signSpeed: 1,
+  captionSize: 'md',
+};
 
-function load(): Settings {
+function load(): AppSettings {
   try {
-    const raw = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>;
-    return {
-      textScale: [0, 1, 2].includes(raw.textScale as number) ? (raw.textScale as Settings['textScale']) : DEFAULTS.textScale,
-      signSpeed: [0.75, 1, 1.25].includes(raw.signSpeed as number) ? (raw.signSpeed as Settings['signSpeed']) : DEFAULTS.signSpeed,
-      autoPlaySign: typeof raw.autoPlaySign === 'boolean' ? raw.autoPlaySign : DEFAULTS.autoPlaySign,
-      captions: typeof raw.captions === 'boolean' ? raw.captions : DEFAULTS.captions,
-      captionSize: ['S', 'M', 'L'].includes(raw.captionSize as string) ? (raw.captionSize as CaptionSize) : DEFAULTS.captionSize,
-    };
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return DEFAULTS;
+    return { ...DEFAULTS, ...(JSON.parse(raw) as Partial<AppSettings>) };
   } catch {
     return DEFAULTS;
   }
 }
 
-type Ctx = Settings & { update: (patch: Partial<Settings>) => void; reset: () => void };
+type Ctx = {
+  settings: AppSettings;
+  update: <K extends keyof AppSettings>(key: K, value: AppSettings[K]) => void;
+};
+
 const SettingsContext = createContext<Ctx | null>(null);
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
-  const [s, setS] = useState<Settings>(load);
+  const [settings, setSettings] = useState<AppSettings>(load);
 
   useEffect(() => {
-    document.documentElement.style.fontSize = ['100%', '112.5%', '125%'][s.textScale];
     try {
-      localStorage.setItem(KEY, JSON.stringify(s));
+      localStorage.setItem(KEY, JSON.stringify(settings));
     } catch {
-      // penyimpanan diblokir: pengaturan tetap berlaku sampai halaman ditutup
+      // abaikan error kuota storage
     }
-  }, [s]);
+  }, [settings]);
 
-  const value = useMemo<Ctx>(() => ({ ...s, update: (patch) => setS((p) => ({ ...p, ...patch })), reset: () => setS(DEFAULTS) }), [s]);
-  return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;
+  const update = <K extends keyof AppSettings>(key: K, value: AppSettings[K]) => {
+    setSettings((prev) => ({ ...prev, [key]: value }));
+  };
+
+  return <SettingsContext.Provider value={{ settings, update }}>{children}</SettingsContext.Provider>;
 }
 
 export function useSettings() {
   const ctx = useContext(SettingsContext);
-  if (!ctx) throw new Error('useSettings harus dipakai di dalam <SettingsProvider>');
+  if (!ctx) throw new Error('useSettings harus dipakai di dalam SettingsProvider');
   return ctx;
 }
-
-export const TEXT_SCALE_LABEL = ['Normal', 'Besar', 'Sangat besar'] as const;
-export const CAPTION_SIZE_LABEL: Record<CaptionSize, string> = { S: 'Kecil', M: 'Sedang', L: 'Besar' };
